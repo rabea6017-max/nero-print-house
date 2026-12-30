@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rabea6017-max.github.io/nero-print-house/sitemap.xml
