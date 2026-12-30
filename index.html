@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nero للطباعة | مطبوعات مخصصة بدقة صناعية</title>
+  <meta name="description" content="متجر Nero للمطبوعات المخصصة للشركات والأفراد في مصر — كروت شخصية، كتالوجات وبروشورات، علب وتغليف، أكواب مخصصة، وستيكرات فينيل بجودة طباعة احترافية." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' fill='%230C0E11'/%3E%3Crect x='4' y='4' width='28' height='28' fill='none' stroke='%23F4F4F1' stroke-width='2'/%3E%3Crect x='11' y='11' width='14' height='14' fill='none' stroke='%23D94826' stroke-width='2'/%3E%3Crect x='16' y='16' width='4' height='4' fill='%23F4F4F1'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Nero Print House Home">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="4" y="4" width="28" height="28" stroke="#F4F4F1" stroke-width="1.8" />
+          <rect x="11" y="11" width="14" height="14" stroke="#D94826" stroke-width="1.8" />
+          <line x1="18" y1="0" x2="18" y2="7" stroke="#F4F4F1" stroke-width="1.4" />
+          <line x1="18" y1="29" x2="18" y2="36" stroke="#F4F4F1" stroke-width="1.4" />
+          <line x1="0" y1="18" x2="7" y2="18" stroke="#F4F4F1" stroke-width="1.4" />
+          <line x1="29" y1="18" x2="36" y2="18" stroke="#F4F4F1" stroke-width="1.4" />
+          <rect x="16" y="16" width="4" height="4" fill="#F4F4F1" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name" data-i18n="brandName">Nero</span>
+          <span class="brand-sub" data-i18n="brandSub">نيرو للطباعة</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#catalog" class="nav-link" data-i18n="navCatalog">المنتجات</a>
+        <a href="#calculator" class="nav-link" data-i18n="navCalculator">حاسبة السعر</a>
+        <a href="#specs" class="nav-link" data-i18n="navSpecs">الخامات والمواصفات</a>
+        <a href="#workflow" class="nav-link" data-i18n="navWorkflow">خطوات التنفيذ</a>
+        <a href="#inquiry" class="nav-link" data-i18n="navQuote">طلبات الشركات</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn lang-btn" id="langToggle" aria-label="Switch language">EN</button>
+        <button type="button" class="icon-btn" id="cartOpenBtn" aria-label="Open cart">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-badge" id="cartCountBadge">0</span>
+        </button>
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#catalog" class="nav-link" data-i18n="navCatalog">المنتجات</a>
+      <a href="#calculator" class="nav-link" data-i18n="navCalculator">حاسبة السعر</a>
+      <a href="#specs" class="nav-link" data-i18n="navSpecs">الخامات والمواصفات</a>
+      <a href="#workflow" class="nav-link" data-i18n="navWorkflow">خطوات التنفيذ</a>
+      <a href="#inquiry" class="nav-link" data-i18n="navQuote">طلبات الشركات</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero band-dark">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="spec-index" data-i18n="heroIndex">OFFSET &amp; DIGITAL PRESS • CAIRO</span>
+          <h1 class="hero-title" data-i18n="heroTitle">مطبوعات بدقة صناعية وهوية واضحة</h1>
+          <p class="hero-desc" data-i18n="heroDesc">
+            ننفّذ المطبوعات المخصصة للشركات والعلامات التجارية والأفراد — من الكروت الفاخرة والكتالوجات إلى علب التغليف والستيكرات بمعايرة ألوان دقيقة وتسليم سريع داخل مصر.
+          </p>
+          <div class="hero-actions">
+            <a href="#catalog" class="btn btn-primary-dark" id="heroBrowseBtn" data-i18n="heroCtaPrimary">تصفح المنتجات</a>
+            <a href="#calculator" class="btn btn-outline-dark" id="heroQuoteBtn" data-i18n="heroCtaSecondary">احسب تكلفة طلبك</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <span class="metric-val ltr-num">48h</span>
+              <span class="metric-label" data-i18n="metricTurnaround">تنفيذ سريع للطلبات العاجلة</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-val ltr-num">ΔE ≤ 1.5</span>
+              <span class="metric-label" data-i18n="metricColor">دقة معايرة ألوان CMYK</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-val ltr-num">2,500</span>
+              <span class="metric-label" data-i18n="metricClients">ج.م حد الشحن المجاني</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual-wrap crop-frame">
+          <span class="crop-mark tl" aria-hidden="true"></span>
+          <span class="crop-mark tr" aria-hidden="true"></span>
+          <span class="crop-mark bl" aria-hidden="true"></span>
+          <span class="crop-mark br" aria-hidden="true"></span>
+          <div class="hero-frame">
+            <img id="heroImg" src="images/hero.jpg" alt="مجموعة مطبوعات فاخرة من Nero تشمل كروت شخصية وعلب تغليف وبروشورات ودليل ألوان بانتون" />
+          </div>
+          <div class="hero-caption">
+            <span data-i18n="heroCaptionLeft">SHEET 01 / STUDIO ARCHIVE</span>
+            <div class="cmyk-swatches" aria-hidden="true">
+              <span class="sw-c"></span>
+              <span class="sw-m"></span>
+              <span class="sw-y"></span>
+              <span class="sw-k"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section class="section band-light" id="catalog">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="spec-index" data-i18n="catalogIndex">01 / PRINT CATALOG</span>
+            <h2 class="section-title" data-i18n="catalogTitle">المنتجات والباقات الجاهزة للتخصيص</h2>
+            <p class="section-subtitle" data-i18n="catalogSubtitle">
+              اختر المنتج المناسب، حدّد نوع الورق والتشطيب والكمية، وأضف ملف التصميم أو ملاحظاتك مباشرة قبل إتمام الطلب.
+            </p>
+          </div>
+          <span class="mono" style="font-size:0.8rem; color:var(--text-on-light-dim);" id="resultsCountLabel"></span>
+        </div>
+
+        <div class="catalog-toolbar">
+          <div class="filter-tabs" role="tablist" aria-label="Product categories" id="categoryTabs"></div>
+
+          <div class="toolbar-controls">
+            <div class="search-box">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="search" class="search-input" id="searchInput" aria-label="Search products" />
+            </div>
+            <select class="sort-select" id="sortSelect" aria-label="Sort products">
+              <option value="featured" data-i18n="sortFeatured">الأكثر طلباً</option>
+              <option value="price-asc" data-i18n="sortLow">السعر: من الأقل</option>
+              <option value="price-desc" data-i18n="sortHigh">السعر: من الأعلى</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Instant Price Calculator -->
+    <section class="section band-dark calculator-section" id="calculator">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="spec-index" data-i18n="calcIndex">02 / INSTANT ESTIMATOR</span>
+            <h2 class="section-title" data-i18n="calcTitle">حاسبة التسعير الفوري</h2>
+            <p class="section-subtitle" data-i18n="calcSubtitle">
+              اعرف التكلفة التقديرية فوراً حسب نوع المنتج، الكمية، وزن الخامة، وتقنية التشطيب — مع خصومات تلقائية للكميات الكبيرة.
+            </p>
+          </div>
+        </div>
+
+        <div class="calc-layout">
+          <div class="calc-panel">
+            <div class="calc-grid">
+              <div class="field">
+                <label class="field-label" for="calcProduct" data-i18n="calcProductLabel">نوع المنتج</label>
+                <select class="dark-select" id="calcProduct"></select>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="calcPaper" data-i18n="calcPaperLabel">الخامة / وزن الورق</label>
+                <select class="dark-select" id="calcPaper"></select>
+              </div>
+
+              <div class="field span-2">
+                <span class="field-label" data-i18n="calcQtyLabel">الكمية (قطعة / نسخة)</span>
+                <div class="qty-pills" id="calcQtyPills"></div>
+              </div>
+
+              <div class="field span-2">
+                <span class="field-label" data-i18n="calcFinishLabel">التشطيب النهائي</span>
+                <div class="finish-grid" id="calcFinishGrid"></div>
+              </div>
+
+              <div class="field span-2">
+                <span class="field-label" data-i18n="calcSpeedLabel">سرعة التنفيذ</span>
+                <div class="finish-grid" id="calcSpeedGrid"></div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="quote-summary" aria-live="polite">
+            <div>
+              <div class="summary-header">
+                <span class="summary-title" data-i18n="summaryTitle">ملخص التسعير</span>
+                <span class="summary-tag" id="summarySkuTag">NR-01</span>
+              </div>
+
+              <div class="summary-rows">
+                <div class="summary-row">
+                  <span data-i18n="sumBase">التكلفة الأساسية</span>
+                  <strong class="mono" id="sumBaseVal">—</strong>
+                </div>
+                <div class="summary-row">
+                  <span data-i18n="sumStock">تعديل الخامة</span>
+                  <strong class="mono" id="sumStockVal">—</strong>
+                </div>
+                <div class="summary-row">
+                  <span data-i18n="sumFinish">التشطيب</span>
+                  <strong class="mono" id="sumFinishVal">—</strong>
+                </div>
+                <div class="summary-row">
+                  <span data-i18n="sumSpeed">التنفيذ العاجل</span>
+                  <strong class="mono" id="sumSpeedVal">—</strong>
+                </div>
+                <div class="summary-row discount">
+                  <span data-i18n="sumDiscount">خصم الكمية</span>
+                  <strong class="mono" id="sumDiscountVal">—</strong>
+                </div>
+                <div class="summary-row">
+                  <span data-i18n="sumEta">التسليم المتوقع</span>
+                  <strong class="mono" id="sumEtaVal">—</strong>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="summary-total-box">
+                <div class="total-line">
+                  <span class="total-label" data-i18n="sumTotalLabel">الإجمالي التقديري</span>
+                  <span class="total-amount" id="sumTotalVal">—</span>
+                </div>
+                <div class="total-unit-note">
+                  <span id="sumUnitPrice">—</span>
+                  <span data-i18n="sumVatNote">غير شامل الضريبة</span>
+                </div>
+              </div>
+
+              <div class="summary-actions">
+                <button type="button" class="btn btn-primary-light btn-full" id="calcAddToCartBtn" data-i18n="calcAddBtn">أضف التكوين إلى السلة</button>
+                <a href="#inquiry" class="btn btn-outline-light btn-full" data-i18n="calcCustomBtn">اطلب عرض سعر لكمية مخصصة</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Materials & Technical Specs -->
+    <section class="section band-white" id="specs">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="spec-index" data-i18n="specsIndex">03 / STOCK &amp; CALIBRATION</span>
+            <h2 class="section-title" data-i18n="specsTitle">مواصفات الخامات ومعايير الجودة</h2>
+            <p class="section-subtitle" data-i18n="specsSubtitle">
+              نختار أوراقاً وخامات معتمدة تمنح مطبوعاتك ثباتاً في اللون وملمساً يعكس قيمة علامتك التجارية.
+            </p>
+          </div>
+        </div>
+
+        <div class="specs-grid">
+          <div class="spec-table" role="table" aria-label="Paper stock specifications">
+            <div class="spec-row header" role="row">
+              <div role="columnheader" data-i18n="specColStock">الخامة</div>
+              <div role="columnheader" data-i18n="specColWeight">الوزن</div>
+              <div role="columnheader" class="spec-hide-sm" data-i18n="specColUse">الاستخدام المثالي</div>
+              <div role="columnheader" data-i18n="specColRigidity">الصلابة</div>
+            </div>
+            <div id="specsTableBody"></div>
+          </div>
+
+          <div class="spec-aside">
+            <h3 data-i18n="calTitle">ضبط الألوان والفحص قبل الطباعة</h3>
+            <p data-i18n="calDesc">
+              يمرّ كل ملف تصميم بمراجعة فنية دقيقة (Pre-Press Check) للتأكد من الهوامش، دقة الصور، وتحويل الألوان إلى CMYK قبل بدء التشغيل على ماكينات الأوفست أو الديجيتال.
+            </p>
+            <div class="calibration-list">
+              <div class="cal-item">
+                <span data-i18n="calRes">دقة الطباعة</span>
+                <strong>2400 DPI</strong>
+              </div>
+              <div class="cal-item">
+                <span data-i18n="calColor">نظام الألوان</span>
+                <strong>CMYK + Pantone</strong>
+              </div>
+              <div class="cal-item">
+                <span data-i18n="calBleed">هامش القص القياسي</span>
+                <strong>3 mm Bleed</strong>
+              </div>
+              <div class="cal-item">
+                <span data-i18n="calFiles">الصيغ المدعومة</span>
+                <strong>PDF / AI / EPS</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Production Workflow -->
+    <section class="section band-light" id="workflow">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="spec-index" data-i18n="flowIndex">04 / WORKFLOW</span>
+            <h2 class="section-title" data-i18n="flowTitle">من الملف إلى باب مكتبك في 4 خطوات</h2>
+          </div>
+        </div>
+        <div class="workflow-grid" id="workflowGrid"></div>
+      </div>
+    </section>
+
+    <!-- B2B Quote Request Band -->
+    <section class="inquiry-band band-dark" id="inquiry">
+      <div class="container inquiry-grid">
+        <div>
+          <span class="spec-index" data-i18n="inqIndex">05 / CORPORATE ORDERS</span>
+          <h2 class="section-title" data-i18n="inqTitle">تحتاج كميات كبيرة أو مقاسات خاصة؟</h2>
+          <p class="section-subtitle" data-i18n="inqSubtitle">
+            فريقنا يتعامل مع عقود الشركات، باقات المعارض، وتصنيع علب التغليف بمقاسات وخطوط تكسير مخصصة بالكامل.
+          </p>
+          <div class="inquiry-note">
+            <div><span data-i18n="inqEmailLabel">البريد الإلكتروني:</span> <strong class="ltr-num">orders@neroprint.eg</strong></div>
+            <div><span data-i18n="inqPhoneLabel">الهاتف / واتساب:</span> <strong class="ltr-num">+20 2 2514 8820</strong></div>
+            <div><span data-i18n="inqHoursLabel">مواعيد التشغيل:</span> <span data-i18n="inqHoursVal">السبت – الخميس، 9:00 ص – 7:00 م</span></div>
+          </div>
+        </div>
+
+        <form class="inquiry-form" id="inquiryForm">
+          <div class="field">
+            <label class="field-label" for="inqName" data-i18n="inqNameLabel">الاسم الكامل</label>
+            <input type="text" class="dark-input" id="inqName" required />
+          </div>
+          <div class="field">
+            <label class="field-label" for="inqPhone" data-i18n="inqContactLabel">رقم الهاتف أو البريد</label>
+            <input type="text" class="dark-input" id="inqPhone" required />
+          </div>
+          <div class="field span-2">
+            <label class="field-label" for="inqType" data-i18n="inqProjectLabel">نوع الطلب</label>
+            <select class="dark-select" id="inqType">
+              <option value="packaging" data-i18n="inqOptPack">تصنيع علب وتغليف مخصص</option>
+              <option value="corporate" data-i18n="inqOptCorp">باقة هوية ومطبوعات شركات</option>
+              <option value="catalog" data-i18n="inqOptCat">كتالوجات ومجلات بكميات</option>
+              <option value="promo" data-i18n="inqOptPromo">هدايا دعائية ومجات مخصصة</option>
+            </select>
+          </div>
+          <div class="field span-2">
+            <label class="field-label" for="inqNotes" data-i18n="inqNotesLabel">تفاصيل المقاس والكمية</label>
+            <textarea class="dark-textarea" id="inqNotes" rows="3" required></textarea>
+          </div>
+          <div class="field span-2">
+            <button type="submit" class="btn btn-vermilion btn-full" id="inqSubmitBtn" data-i18n="inqSubmit">إرسال طلب عرض السعر</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="#top" class="brand" style="margin-bottom:0.85rem;">
+            <svg class="brand-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="4" y="4" width="28" height="28" stroke="#F4F4F1" stroke-width="1.8" />
+              <rect x="11" y="11" width="14" height="14" stroke="#D94826" stroke-width="1.8" />
+              <rect x="16" y="16" width="4" height="4" fill="#F4F4F1" />
+            </svg>
+            <div class="brand-text">
+              <span class="brand-name" data-i18n="brandName">Nero</span>
+              <span class="brand-sub" data-i18n="brandSub">نيرو للطباعة</span>
+            </div>
+          </a>
+          <p style="max-width:34ch; line-height:1.65;" data-i18n="footerDesc">
+            مطبعة حديثة متخصصة في المطبوعات التجارية، التغليف الفاخر، والهدايا المؤسسية بمعايير جودة دقيقة.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerColShop">الأقسام</h4>
+          <ul>
+            <li><a href="#catalog" data-cat-jump="stationery" data-i18n="catStationery">هوية وقرطاسية</a></li>
+            <li><a href="#catalog" data-cat-jump="marketing" data-i18n="catMarketing">تسويق وكتالوجات</a></li>
+            <li><a href="#catalog" data-cat-jump="packaging" data-i18n="catPackaging">تغليف وعلب</a></li>
+            <li><a href="#catalog" data-cat-jump="promo" data-i18n="catPromo">هدايا دعائية</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerColTools">أدوات</h4>
+          <ul>
+            <li><a href="#calculator" data-i18n="navCalculator">حاسبة السعر</a></li>
+            <li><a href="#specs" data-i18n="navSpecs">الخامات والمواصفات</a></li>
+            <li><a href="#workflow" data-i18n="navWorkflow">خطوات التنفيذ</a></li>
+            <li><a href="#inquiry" data-i18n="navQuote">طلبات الشركات</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerColLocation">الورشة والتسليم</h4>
+          <ul>
+            <li data-i18n="footerAddr1">المنطقة الصناعية، القاهرة الجديدة</li>
+            <li data-i18n="footerAddr2">شحن لجميع محافظات مصر</li>
+            <li class="mono">orders@neroprint.eg</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footerCopy">© 2026 Nero للطباعة. نموذج متجر تفاعلي جاهز للعرض.</span>
+        <span class="mono" data-i18n="footerPromoTip">PROMO CODE: NERO10 (-10%)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product Configurator Modal -->
+  <div class="modal-backdrop" id="productModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close modal">&times;</button>
+      <div class="modal-grid">
+        <div class="modal-media">
+          <img id="modalImg" src="" alt="" />
+          <div class="modal-media-specs" id="modalMediaSpecs"></div>
+        </div>
+        <div class="modal-content">
+          <div>
+            <span class="product-cat" id="modalCat"></span>
+            <h3 class="modal-title" id="modalTitle"></h3>
+          </div>
+          <p class="modal-desc" id="modalDesc"></p>
+
+          <div class="modal-options-grid">
+            <div class="field">
+              <label class="field-label field-label-light" for="modalPaperSelect" data-i18n="modalPaperLabel">الخامة</label>
+              <select class="light-select" id="modalPaperSelect"></select>
+            </div>
+            <div class="field">
+              <label class="field-label field-label-light" for="modalFinishSelect" data-i18n="modalFinishLabel">التشطيب</label>
+              <select class="light-select" id="modalFinishSelect"></select>
+            </div>
+            <div class="field">
+              <label class="field-label field-label-light" for="modalQtySelect" data-i18n="modalQtyLabel">الكمية</label>
+              <select class="light-select" id="modalQtySelect"></select>
+            </div>
+            <div class="field">
+              <label class="field-label field-label-light" for="modalSpeedSelect" data-i18n="modalSpeedLabel">سرعة التنفيذ</label>
+              <select class="light-select" id="modalSpeedSelect"></select>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field-label field-label-light" data-i18n="modalUploadLabel">إرفاق ملف التصميم (اختياري)</span>
+            <label class="upload-box" for="artworkFileInput">
+              <span id="uploadPromptText" data-i18n="modalUploadHint">اختر ملف PDF / AI / PNG</span>
+              <span class="upload-filename" id="uploadFileName"></span>
+            </label>
+            <input type="file" id="artworkFileInput" accept=".pdf,.ai,.eps,.png,.jpg,.jpeg,.svg" class="sr-only" />
+          </div>
+
+          <div class="field">
+            <label class="field-label field-label-light" for="modalNotesInput" data-i18n="modalNotesLabel">ملاحظات الطباعة</label>
+            <input type="text" class="light-input" id="modalNotesInput" />
+          </div>
+
+          <div class="modal-buy-bar">
+            <div>
+              <div class="price-label" data-i18n="modalTotalLabel">الإجمالي</div>
+              <div class="modal-price" id="modalTotalPrice">—</div>
+            </div>
+            <button type="button" class="btn btn-vermilion" id="modalAddBtn" data-i18n="modalAddBtn">أضف إلى السلة</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Confirmation Modal -->
+  <div class="modal-backdrop" id="orderModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+    <div class="modal-dialog compact">
+      <button type="button" class="modal-close" id="orderModalCloseBtn" aria-label="Close confirmation">&times;</button>
+      <div style="width:48px;height:48px;border-radius:4px;background:var(--success-bg);color:var(--success);display:inline-flex;align-items:center;justify-content:center;margin-inline:auto;margin-bottom:1rem;font-size:1.4rem;">✓</div>
+      <h3 class="modal-title" id="orderModalTitle" style="padding-inline-end:0;" data-i18n="orderSuccessTitle">تم تسجيل طلبك بنجاح</h3>
+      <p class="modal-desc" style="margin-top:0.4rem;" data-i18n="orderSuccessDesc">
+        ده تأكيد تجريبي للطلب — عند ربط بوابة الدفع والشحن سيتحوّل الطلب مباشرة لفريق التشغيل.
+      </p>
+      <div class="order-code-pill" id="orderRefCode">NRO-2026-0000</div>
+      <p class="mono" style="font-size:0.84rem;color:var(--text-on-light-muted);margin-bottom:1.4rem;" id="orderSummaryLine"></p>
+      <button type="button" class="btn btn-primary-light btn-full" id="orderDoneBtn" data-i18n="orderDoneBtn">العودة للمتجر</button>
+    </div>
+  </div>
+
+  <!-- Cart Slide-Over Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="drawer-head">
+      <h3>
+        <span data-i18n="cartTitle">سلة الطلبات</span>
+        <span class="cart-badge" id="drawerCountBadge">0</span>
+      </h3>
+      <button type="button" class="drawer-close" id="cartCloseBtn" aria-label="Close cart">&times;</button>
+    </div>
+
+    <div class="drawer-items" id="cartItemsContainer"></div>
+
+    <div class="drawer-foot" id="cartFooter">
+      <div class="free-ship-bar" id="freeShipBar"></div>
+
+      <div class="promo-row">
+        <input type="text" class="light-input" id="promoInput" style="flex:1;" aria-label="Promo code" />
+        <button type="button" class="btn btn-outline-light btn-sm" id="applyPromoBtn" data-i18n="applyPromo">تطبيق</button>
+      </div>
+      <div class="promo-hint" id="promoHint" data-i18n="promoHintText">جرّب كود الخصم: NERO10 للحصول على 10%</div>
+
+      <div class="summary-rows" style="margin-bottom:0.25rem;gap:0.45rem;">
+        <div class="summary-row"><span data-i18n="cartSubtotal">المجموع الفرعي</span><strong class="mono" id="cartSubtotalVal">0</strong></div>
+        <div class="summary-row discount" id="cartDiscountRow" style="display:none;"><span data-i18n="cartDiscount">الخصم (10%)</span><strong class="mono" id="cartDiscountVal">0</strong></div>
+        <div class="summary-row"><span data-i18n="cartShipping">الشحن</span><strong class="mono" id="cartShippingVal">0</strong></div>
+        <div class="summary-row" style="font-size:1rem;color:var(--ink-950);border-top:1px solid var(--paper-line);padding-top:0.55rem;">
+          <strong data-i18n="cartTotal">الإجمالي</strong>
+          <strong class="mono" id="cartTotalVal">0</strong>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-vermilion btn-full" id="checkoutBtn" data-i18n="checkoutBtn">إتمام الطلب</button>
+    </div>
+  </aside>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
