@@ -1,16 +1,11 @@
 /* ==========================================================================
    Nero / نيرو — Bilingual Interactive Print Storefront Logic
-   Supports instant AR (RTL) <-> EN (LTR) switching, dynamic pricing,
-   product customizer modal, promo codes, and persistent cart.
+   Supports instant AR (RTL) <-> EN (LTR) switching, a product customizer
+   modal and a persistent request cart.
    ========================================================================== */
 
 (function () {
   'use strict';
-
-  const FREE_SHIPPING_THRESHOLD = 2500;
-  const STANDARD_SHIPPING_FEE = 95;
-  const PROMO_CODE_VALID = 'NERO10';
-  const PROMO_DISCOUNT_RATE = 0.1;
 
   // ---------- Translations ----------
   const I18N = {
@@ -19,7 +14,6 @@
       brandName: 'Nero',
       brandSub: 'نيرو للطباعة',
       navCatalog: 'المنتجات',
-      navCalculator: 'حاسبة السعر',
       navSpecs: 'الخامات والمواصفات',
       navWorkflow: 'خطوات التنفيذ',
       navQuote: 'طلبات الشركات',
@@ -28,51 +22,21 @@
       heroDesc:
         'ننفّذ المطبوعات المخصصة للشركات والعلامات التجارية والأفراد — من الكروت الفاخرة والكتالوجات إلى علب التغليف والستيكرات بمعايرة ألوان دقيقة وتسليم سريع داخل مصر.',
       heroCtaPrimary: 'تصفح المنتجات',
-      heroCtaSecondary: 'احسب تكلفة طلبك',
       metricTurnaround: 'تنفيذ سريع للطلبات العاجلة',
       metricColor: 'دقة معايرة ألوان CMYK',
-      metricClients: 'ج.م حد الشحن المجاني',
       heroCaptionLeft: 'SHEET 01 / أرشيف الاستوديو',
       catalogIndex: '01 / كتالوج الطباعة',
       catalogTitle: 'المنتجات والباقات الجاهزة للتخصيص',
       catalogSubtitle:
         'اختر المنتج المناسب، حدّد نوع الورق والتشطيب والكمية، وأضف ملف التصميم أو ملاحظاتك مباشرة قبل إتمام الطلب.',
       searchPlaceholder: 'ابحث عن منتج أو كود...',
-      sortFeatured: 'الأكثر طلباً',
-      sortLow: 'السعر: من الأقل',
-      sortHigh: 'السعر: من الأعلى',
       resultsCount: (n) => `${n} منتج متاح`,
-      startingFrom: 'يبدأ من',
       configureBtn: 'تخصيص وإضافة',
       emptySearch: 'لا توجد منتجات مطابقة لبحثك. جرّب كلمة أخرى أو اختر "الكل".',
       resetFilters: 'عرض جميع المنتجات',
-      currency: 'ج.م',
-      perPack: (qty) => `/ ${qty} قطعة`,
-      calcIndex: '02 / التسعير الفوري',
-      calcTitle: 'حاسبة التسعير الفوري',
-      calcSubtitle:
-        'اعرف التكلفة التقديرية فوراً حسب نوع المنتج، الكمية، وزن الخامة، وتقنية التشطيب — مع خصومات تلقائية للكميات الكبيرة.',
-      calcProductLabel: 'نوع المنتج',
-      calcPaperLabel: 'الخامة / وزن الورق',
-      calcQtyLabel: 'الكمية (قطعة / نسخة)',
-      calcFinishLabel: 'التشطيب النهائي',
-      calcSpeedLabel: 'سرعة التنفيذ',
-      summaryTitle: 'ملخص التسعير',
-      sumBase: 'التكلفة الأساسية',
-      sumStock: 'تعديل الخامة',
-      sumFinish: 'التشطيب',
-      sumSpeed: 'التنفيذ العاجل',
-      sumDiscount: 'خصم الكمية',
-      sumEta: 'التسليم المتوقع',
-      sumTotalLabel: 'الإجمالي التقديري',
-      sumVatNote: 'غير شامل الضريبة',
-      sumUnitPrice: (p) => `${p} ج.م / للقطعة`,
-      calcAddBtn: 'أضف التكوين إلى السلة',
-      calcCustomBtn: 'اطلب عرض سعر لكمية مخصصة',
-      included: 'مشمول',
       daysUnit: (d) => `${d} أيام عمل`,
       hoursUnit: (h) => `${h} ساعة`,
-      specsIndex: '03 / الخامات والمعايرة',
+      specsIndex: '02 / الخامات والمعايرة',
       specsTitle: 'مواصفات الخامات ومعايير الجودة',
       specsSubtitle:
         'نختار أوراقاً وخامات معتمدة تمنح مطبوعاتك ثباتاً في اللون وملمساً يعكس قيمة علامتك التجارية.',
@@ -87,9 +51,9 @@
       calColor: 'نظام الألوان',
       calBleed: 'هامش القص القياسي',
       calFiles: 'الصيغ المدعومة',
-      flowIndex: '04 / خطوات العمل',
+      flowIndex: '03 / خطوات العمل',
       flowTitle: 'من الملف إلى باب مكتبك في 4 خطوات',
-      inqIndex: '05 / طلبات الشركات',
+      inqIndex: '04 / طلبات الشركات',
       inqTitle: 'تحتاج كميات كبيرة أو مقاسات خاصة؟',
       inqSubtitle:
         'فريقنا يتعامل مع عقود الشركات، باقات المعارض، وتصنيع علب التغليف بمقاسات وخطوط تكسير مخصصة بالكامل.',
@@ -124,7 +88,6 @@
       footerAddr1: 'المنطقة الصناعية، القاهرة الجديدة',
       footerAddr2: 'شحن لجميع محافظات مصر',
       footerCopy: '© 2026 Nero للطباعة. نموذج متجر تفاعلي جاهز للعرض.',
-      footerPromoTip: 'كود خصم 10%: NERO10',
       modalPaperLabel: 'الخامة',
       modalFinishLabel: 'التشطيب',
       modalQtyLabel: 'الكمية',
@@ -133,7 +96,6 @@
       modalUploadHint: 'اختر ملف PDF / AI / PNG',
       modalNotesLabel: 'ملاحظات الطباعة',
       modalNotesPlaceholder: 'مثال: طباعة وجهين، زوايا دائرية...',
-      modalTotalLabel: 'الإجمالي',
       modalAddBtn: 'أضف إلى السلة',
       modalSpecSize: 'المقاس القياسي',
       modalSpecMethod: 'تقنية الطباعة',
@@ -141,28 +103,15 @@
       modalSpecEta: 'مدة التنفيذ',
       cartTitle: 'سلة الطلبات',
       cartEmptyTitle: 'سلة الطلبات فارغة حالياً',
-      cartEmptyDesc: 'اختر منتجاً من الكتالوج أو احسب تكوينك المخصص وأضفه للسلة.',
+      cartEmptyDesc: 'اختر منتجاً من الكتالوج وخصّصه وأضفه للسلة.',
       removeItem: 'حذف',
-      applyPromo: 'تطبيق',
-      promoPlaceholder: 'كود الخصم (NERO10)',
-      promoHintText: 'جرّب كود الخصم: NERO10 للحصول على 10%',
-      promoAppliedText: 'تم تطبيق كود NERO10 (خصم 10%)',
-      promoInvalidToast: 'كود الخصم غير صالح. جرّب NERO10',
-      promoAppliedToast: 'تم تطبيق خصم 10% بنجاح',
-      freeShipRemaining: (rem) => `أضف ${rem} ج.م للحصول على شحن مجاني`,
-      freeShipUnlocked: 'طلبك مؤهل للشحن المجاني داخل مصر ✓',
-      cartSubtotal: 'المجموع الفرعي',
-      cartDiscount: 'الخصم (10%)',
-      cartShipping: 'الشحن',
-      freeLabel: 'مجاني',
-      cartTotal: 'الإجمالي',
       checkoutBtn: 'إتمام الطلب',
       addedToast: (title) => `تمت إضافة "${title}" إلى السلة`,
       langSwitchedToast: 'تم التحويل إلى اللغة العربية',
       orderSuccessTitle: 'تم تسجيل طلبك بنجاح',
       orderSuccessDesc:
         'ده تأكيد تجريبي للطلب — عند ربط بوابة الدفع والشحن سيتحوّل الطلب مباشرة لفريق التشغيل.',
-      orderSummaryLine: (count, total) => `${count} بند — الإجمالي: ${total} ج.م`,
+      orderSummaryLine: (count) => `${count} بند`,
       orderDoneBtn: 'العودة للمتجر',
       specArt: 'ملف التصميم',
     },
@@ -171,7 +120,6 @@
       brandName: 'Nero',
       brandSub: 'PRINT HOUSE • CAIRO',
       navCatalog: 'Products',
-      navCalculator: 'Instant Quote',
       navSpecs: 'Materials',
       navWorkflow: 'Workflow',
       navQuote: 'Corporate',
@@ -180,51 +128,21 @@
       heroDesc:
         'Custom print production for businesses, studios, and individuals — from thick embossed business cards and lookbooks to rigid packaging and die-cut vinyl stickers with calibrated color delivery across Egypt.',
       heroCtaPrimary: 'Explore Catalog',
-      heroCtaSecondary: 'Instant Price Calculator',
       metricTurnaround: 'Express rush turnaround',
       metricColor: 'CMYK color calibration',
-      metricClients: 'EGP free shipping threshold',
       heroCaptionLeft: 'SHEET 01 / STUDIO ARCHIVE',
       catalogIndex: '01 / PRINT CATALOG',
       catalogTitle: 'Customizable Print Products & Kits',
       catalogSubtitle:
         'Choose your product, dial in paper stock, finishing, and run quantity, then attach artwork or production notes directly.',
       searchPlaceholder: 'Search product or SKU...',
-      sortFeatured: 'Featured',
-      sortLow: 'Price: Low to High',
-      sortHigh: 'Price: High to Low',
       resultsCount: (n) => `${n} products`,
-      startingFrom: 'From',
       configureBtn: 'Configure & Add',
       emptySearch: 'No matching print items found. Try another keyword or reset to All.',
       resetFilters: 'Show All Products',
-      currency: 'EGP',
-      perPack: (qty) => `/ ${qty} pcs`,
-      calcIndex: '02 / INSTANT ESTIMATOR',
-      calcTitle: 'Instant Price Calculator',
-      calcSubtitle:
-        'Estimate your run cost in real time based on product format, quantity tier, stock weight, and finishing — with automatic volume discounts.',
-      calcProductLabel: 'Product Format',
-      calcPaperLabel: 'Paper Stock / Material',
-      calcQtyLabel: 'Run Quantity (pcs)',
-      calcFinishLabel: 'Finishing Technique',
-      calcSpeedLabel: 'Turnaround Speed',
-      summaryTitle: 'Estimate Sheet',
-      sumBase: 'Base Press Run',
-      sumStock: 'Stock Adjustment',
-      sumFinish: 'Finishing',
-      sumSpeed: 'Rush Production',
-      sumDiscount: 'Volume Discount',
-      sumEta: 'Estimated Dispatch',
-      sumTotalLabel: 'Estimated Total',
-      sumVatNote: 'Excl. VAT',
-      sumUnitPrice: (p) => `${p} EGP / unit`,
-      calcAddBtn: 'Add Configuration to Cart',
-      calcCustomBtn: 'Request Custom Volume Quote',
-      included: 'Included',
       daysUnit: (d) => `${d} business days`,
       hoursUnit: (h) => `${h} hrs`,
-      specsIndex: '03 / STOCK & CALIBRATION',
+      specsIndex: '02 / STOCK & CALIBRATION',
       specsTitle: 'Material Specs & Press Standards',
       specsSubtitle:
         'Certified stocks chosen for tactile weight, crisp edge folding, and repeatable ink fidelity.',
@@ -239,9 +157,9 @@
       calColor: 'Color Space',
       calBleed: 'Standard Bleed',
       calFiles: 'Accepted Formats',
-      flowIndex: '04 / WORKFLOW',
+      flowIndex: '03 / WORKFLOW',
       flowTitle: 'From print-ready file to delivery in 4 steps',
-      inqIndex: '05 / CORPORATE ORDERS',
+      inqIndex: '04 / CORPORATE ORDERS',
       inqTitle: 'Need custom die-lines or high-volume runs?',
       inqSubtitle:
         'Our account desk handles corporate retainers, exhibition kits, and custom-sized rigid packaging production.',
@@ -276,7 +194,6 @@
       footerAddr1: 'Industrial Zone, New Cairo',
       footerAddr2: 'Nationwide shipping across Egypt',
       footerCopy: '© 2026 Nero Print House. Interactive storefront prototype.',
-      footerPromoTip: 'PROMO CODE: NERO10 (-10%)',
       modalPaperLabel: 'Stock',
       modalFinishLabel: 'Finish',
       modalQtyLabel: 'Quantity',
@@ -285,7 +202,6 @@
       modalUploadHint: 'Select PDF / AI / PNG',
       modalNotesLabel: 'Production Notes',
       modalNotesPlaceholder: 'e.g. Double-sided print, rounded corners...',
-      modalTotalLabel: 'Total',
       modalAddBtn: 'Add to Cart',
       modalSpecSize: 'Standard Size',
       modalSpecMethod: 'Print Method',
@@ -293,28 +209,15 @@
       modalSpecEta: 'Lead Time',
       cartTitle: 'Your Print Cart',
       cartEmptyTitle: 'Your cart is currently empty',
-      cartEmptyDesc: 'Pick a product from the catalog or configure an estimate to get started.',
+      cartEmptyDesc: 'Pick a product from the catalog and configure it to get started.',
       removeItem: 'Remove',
-      applyPromo: 'Apply',
-      promoPlaceholder: 'Promo code (NERO10)',
-      promoHintText: 'Try promo code NERO10 for 10% off',
-      promoAppliedText: 'Code NERO10 applied (10% off)',
-      promoInvalidToast: 'Invalid promo code. Try NERO10',
-      promoAppliedToast: '10% promo discount applied',
-      freeShipRemaining: (rem) => `Add ${rem} EGP more for free shipping`,
-      freeShipUnlocked: 'Free shipping across Egypt unlocked ✓',
-      cartSubtotal: 'Subtotal',
-      cartDiscount: 'Discount (10%)',
-      cartShipping: 'Shipping',
-      freeLabel: 'Free',
-      cartTotal: 'Total',
       checkoutBtn: 'Proceed to Order',
       addedToast: (title) => `Added "${title}" to cart`,
       langSwitchedToast: 'Switched to English',
       orderSuccessTitle: 'Order Registered',
       orderSuccessDesc:
         'Demo confirmation only — once connected to a payment & courier API, orders route directly to production.',
-      orderSummaryLine: (count, total) => `${count} item(s) — Total: ${total} EGP`,
+      orderSummaryLine: (count) => `${count} item(s)`,
       orderDoneBtn: 'Back to Store',
       specArt: 'Artwork',
     },
@@ -525,16 +428,6 @@
 
   const QTY_TIERS = [100, 250, 500, 1000, 2500];
 
-  const VOLUME_DISCOUNTS = {
-    25: 0,
-    50: 0,
-    100: 0,
-    250: 0.08,
-    500: 0.15,
-    1000: 0.22,
-    2500: 0.30,
-  };
-
   const WORKFLOW_STEPS = [
     {
       num: '01',
@@ -575,18 +468,9 @@
     lang: loadStorage('nero_lang', 'ar'),
     category: 'all',
     search: '',
-    sort: 'featured',
-    calc: {
-      productId: 'cards',
-      paperId: 'cotton400',
-      qty: 500,
-      finishId: 'softtouch',
-      speedId: 'standard',
-    },
     activeModalProductId: null,
     activeModalArtwork: '',
     cart: loadStorage('nero_cart', []),
-    promoApplied: false,
   };
 
   function loadStorage(key, fallback) {
@@ -610,55 +494,6 @@
     return I18N[state.lang][key];
   }
 
-  function fmtNum(n) {
-    return Math.round(n).toLocaleString('en-US');
-  }
-
-  function fmtMoney(n) {
-    return `${fmtNum(n)} ${t('currency')}`;
-  }
-
-  // ---------- Pricing Engine ----------
-  function computePricing(productId, paperId, qty, finishId, speedId) {
-    const product = PRODUCTS.find((p) => p.id === productId) || PRODUCTS[0];
-    const paper = PAPER_STOCKS.find((s) => s.id === paperId) || PAPER_STOCKS[0];
-    const finish = FINISHES.find((f) => f.id === finishId) || FINISHES[0];
-    const speed = SPEEDS.find((sp) => sp.id === speedId) || SPEEDS[0];
-    const discountRate = VOLUME_DISCOUNTS[qty] || 0;
-
-    // Smooth per-unit adjustment for kit/mugs when chosen in smaller packs
-    const baseRun = product.baseUnitPrice * qty;
-    const stockAdd = baseRun * (paper.mult - 1);
-    const finishAdd = (baseRun + stockAdd) * finish.mult;
-    const subtotalBeforeDiscount = baseRun + stockAdd + finishAdd;
-    const discountAmount = subtotalBeforeDiscount * discountRate;
-    const afterDiscount = subtotalBeforeDiscount - discountAmount;
-    const speedAdd = afterDiscount * speed.mult;
-    const total = Math.round(afterDiscount + speedAdd);
-    const unitPrice = total / qty;
-    const eta =
-      speed.id === 'express'
-        ? t('hoursUnit')(48)
-        : t('daysUnit')(product.leadDays);
-
-    return {
-      product,
-      paper,
-      finish,
-      speed,
-      qty,
-      baseRun,
-      stockAdd,
-      finishAdd,
-      discountRate,
-      discountAmount,
-      speedAdd,
-      total,
-      unitPrice,
-      eta,
-    };
-  }
-
   // ---------- Toast ----------
   let toastTimer;
   function showToast(msg) {
@@ -667,6 +502,20 @@
     el.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+  }
+
+  // ---------- Brand Section (bilingual AR / EN) ----------
+  function applyBrandSectionLang() {
+    const section = document.getElementById('nero-brand-section');
+    if (!section) return;
+    const lang = state.lang;
+    section.setAttribute('lang', lang);
+    section.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+    section.querySelectorAll('[data-ar][data-en]').forEach((el) => {
+      el.innerHTML = el.getAttribute(`data-${lang}`);
+    });
+    const btn = document.getElementById('nero-lang-toggle');
+    if (btn) btn.textContent = lang === 'ar' ? 'EN' : 'AR';
   }
 
   // ---------- Apply Static Translations & Direction ----------
@@ -686,7 +535,6 @@
 
     document.getElementById('langToggle').textContent = lang === 'ar' ? 'EN' : 'عربي';
     document.getElementById('searchInput').placeholder = t('searchPlaceholder');
-    document.getElementById('promoInput').placeholder = t('promoPlaceholder');
     document.getElementById('modalNotesInput').placeholder = t('modalNotesPlaceholder');
     document.getElementById('inqName').placeholder = t('inqNamePlaceholder');
     document.getElementById('inqPhone').placeholder = t('inqContactPlaceholder');
@@ -694,19 +542,9 @@
     const heroImg = document.getElementById('heroImg');
     if (heroImg) heroImg.alt = t('heroImgAlt');
 
-    const promoHint = document.getElementById('promoHint');
-    if (state.promoApplied) {
-      promoHint.textContent = t('promoAppliedText');
-      promoHint.classList.add('promo-applied');
-    } else {
-      promoHint.textContent = t('promoHintText');
-      promoHint.classList.remove('promo-applied');
-    }
-
     renderCategories();
     renderProducts();
-    renderCalculatorControls();
-    updateCalculatorSummary();
+    applyBrandSectionLang();
     renderSpecsTable();
     renderWorkflow();
     renderCart();
@@ -745,13 +583,7 @@
       return matchCat && matchSearch;
     });
 
-    if (state.sort === 'price-asc') {
-      list = [...list].sort((a, b) => a.baseUnitPrice * a.defaultPack - b.baseUnitPrice * b.defaultPack);
-    } else if (state.sort === 'price-desc') {
-      list = [...list].sort((a, b) => b.baseUnitPrice * b.defaultPack - a.baseUnitPrice * a.defaultPack);
-    } else {
-      list = [...list].sort((a, b) => a.featuredRank - b.featuredRank);
-    }
+    list = [...list].sort((a, b) => a.featuredRank - b.featuredRank);
 
     document.getElementById('resultsCountLabel').textContent = t('resultsCount')(list.length);
 
@@ -777,7 +609,6 @@
     grid.innerHTML = list
       .map((p) => {
         const catObj = CATEGORIES.find((c) => c.id === p.category);
-        const startPrice = p.baseUnitPrice * p.defaultPack;
         return `
           <article class="product-card" data-product-id="${p.id}">
             <div class="product-media">
@@ -792,11 +623,7 @@
               <h3 class="product-title">${p.title[state.lang]}</h3>
               <p class="product-spec">${p.specLine[state.lang]}</p>
               <div class="product-footer">
-                <div class="price-block">
-                  <span class="price-label">${t('startingFrom')}</span>
-                  <span class="price-value">${fmtMoney(startPrice)} <span class="price-unit">${t('perPack')(p.defaultPack)}</span></span>
-                </div>
-                <button type="button" class="btn btn-primary-light btn-sm js-open-product" data-id="${p.id}">${t('configureBtn')}</button>
+                <button type="button" class="btn btn-primary-light btn-sm btn-full js-open-product" data-id="${p.id}">${t('configureBtn')}</button>
               </div>
             </div>
           </article>
@@ -807,81 +634,6 @@
     grid.querySelectorAll('.js-open-product').forEach((btn) => {
       btn.addEventListener('click', () => openProductModal(btn.getAttribute('data-id')));
     });
-  }
-
-  // ---------- Calculator ----------
-  function renderCalculatorControls() {
-    const prodSel = document.getElementById('calcProduct');
-    prodSel.innerHTML = PRODUCTS.map(
-      (p) => `<option value="${p.id}" ${p.id === state.calc.productId ? 'selected' : ''}>${p.sku} — ${p.title[state.lang]}</option>`
-    ).join('');
-
-    const paperSel = document.getElementById('calcPaper');
-    paperSel.innerHTML = PAPER_STOCKS.map(
-      (s) => `<option value="${s.id}" ${s.id === state.calc.paperId ? 'selected' : ''}>${s.name[state.lang]}</option>`
-    ).join('');
-
-    const qtyPills = document.getElementById('calcQtyPills');
-    qtyPills.innerHTML = QTY_TIERS.map(
-      (qty) => `<button type="button" class="qty-pill ${state.calc.qty === qty ? 'active' : ''}" data-qty="${qty}">${qty.toLocaleString('en-US')}</button>`
-    ).join('');
-    qtyPills.querySelectorAll('.qty-pill').forEach((b) => {
-      b.addEventListener('click', () => {
-        state.calc.qty = Number(b.getAttribute('data-qty'));
-        renderCalculatorControls();
-        updateCalculatorSummary();
-      });
-    });
-
-    const finishGrid = document.getElementById('calcFinishGrid');
-    finishGrid.innerHTML = FINISHES.map(
-      (f) => `<button type="button" class="radio-tile ${state.calc.finishId === f.id ? 'active' : ''}" data-finish="${f.id}">
-        <span>${f.label[state.lang]}</span>
-        <span class="addon">${f.addon[state.lang]}</span>
-      </button>`
-    ).join('');
-    finishGrid.querySelectorAll('.radio-tile').forEach((b) => {
-      b.addEventListener('click', () => {
-        state.calc.finishId = b.getAttribute('data-finish');
-        renderCalculatorControls();
-        updateCalculatorSummary();
-      });
-    });
-
-    const speedGrid = document.getElementById('calcSpeedGrid');
-    speedGrid.innerHTML = SPEEDS.map(
-      (sp) => `<button type="button" class="radio-tile ${state.calc.speedId === sp.id ? 'active' : ''}" data-speed="${sp.id}">
-        <span>${sp.label[state.lang]}</span>
-        <span class="addon">${sp.addon[state.lang]}</span>
-      </button>`
-    ).join('');
-    speedGrid.querySelectorAll('.radio-tile').forEach((b) => {
-      b.addEventListener('click', () => {
-        state.calc.speedId = b.getAttribute('data-speed');
-        renderCalculatorControls();
-        updateCalculatorSummary();
-      });
-    });
-  }
-
-  function updateCalculatorSummary() {
-    const res = computePricing(
-      state.calc.productId,
-      state.calc.paperId,
-      state.calc.qty,
-      state.calc.finishId,
-      state.calc.speedId
-    );
-    document.getElementById('summarySkuTag').textContent = res.product.sku;
-    document.getElementById('sumBaseVal').textContent = fmtMoney(res.baseRun);
-    document.getElementById('sumStockVal').innerHTML = res.stockAdd > 0 ? `<span class="ltr-num">+${fmtNum(res.stockAdd)}</span> ${t('currency')}` : t('included');
-    document.getElementById('sumFinishVal').innerHTML = res.finishAdd > 0 ? `<span class="ltr-num">+${fmtNum(res.finishAdd)}</span> ${t('currency')}` : t('included');
-    document.getElementById('sumSpeedVal').innerHTML = res.speedAdd > 0 ? `<span class="ltr-num">+${fmtNum(res.speedAdd)}</span> ${t('currency')}` : t('included');
-    document.getElementById('sumDiscountVal').innerHTML =
-      res.discountAmount > 0 ? `<span class="ltr-num">-${fmtNum(res.discountAmount)}</span> ${t('currency')} <span class="ltr-num">(${Math.round(res.discountRate * 100)}%)</span>` : '—';
-    document.getElementById('sumEtaVal').textContent = res.eta;
-    document.getElementById('sumTotalVal').textContent = fmtMoney(res.total);
-    document.getElementById('sumUnitPrice').textContent = t('sumUnitPrice')(res.unitPrice.toFixed(2));
   }
 
   // ---------- Specs Table & Workflow ----------
@@ -965,20 +717,6 @@
     const prevSpeed = speedSel.value;
     speedSel.innerHTML = SPEEDS.map((sp) => `<option value="${sp.id}">${sp.label[state.lang]}</option>`).join('');
     if (prevSpeed) speedSel.value = prevSpeed;
-
-    updateModalPrice();
-  }
-
-  function updateModalPrice() {
-    if (!state.activeModalProductId) return;
-    const res = computePricing(
-      state.activeModalProductId,
-      document.getElementById('modalPaperSelect').value,
-      Number(document.getElementById('modalQtySelect').value),
-      document.getElementById('modalFinishSelect').value,
-      document.getElementById('modalSpeedSelect').value
-    );
-    document.getElementById('modalTotalPrice').textContent = fmtMoney(res.total);
   }
 
   function closeProductModal() {
@@ -1037,7 +775,6 @@
         const p = PRODUCTS.find((x) => x.id === item.productId);
         const s = PAPER_STOCKS.find((x) => x.id === item.paperId);
         const f = FINISHES.find((x) => x.id === item.finishId);
-        const lineTotal = item.packPrice * item.sets;
         const artLine = item.artwork ? `<br>${t('specArt')}: <span class="mono">${escapeHtml(item.artwork)}</span>` : '';
         return `
           <div class="cart-item">
@@ -1053,7 +790,6 @@
                   <span>${item.sets}</span>
                   <button type="button" data-action="inc" data-idx="${idx}" aria-label="Increase">+</button>
                 </div>
-                <span class="cart-item-price">${fmtMoney(lineTotal)}</span>
                 <button type="button" class="remove-item-btn" data-action="rm" data-idx="${idx}">${t('removeItem')}</button>
               </div>
             </div>
@@ -1075,24 +811,6 @@
         renderCart();
       });
     });
-
-    const subtotal = state.cart.reduce((acc, i) => acc + i.packPrice * i.sets, 0);
-    const discount = state.promoApplied ? Math.round(subtotal * PROMO_DISCOUNT_RATE) : 0;
-    const afterDiscount = subtotal - discount;
-    const shipping = afterDiscount >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING_FEE;
-    const grandTotal = afterDiscount + shipping;
-
-    const progress = Math.min(100, Math.round((afterDiscount / FREE_SHIPPING_THRESHOLD) * 100));
-    const rem = Math.max(0, FREE_SHIPPING_THRESHOLD - afterDiscount);
-    document.getElementById('freeShipBar').innerHTML = `
-      <span>${rem > 0 ? t('freeShipRemaining')(fmtNum(rem)) : t('freeShipUnlocked')}</span>
-      <div class="progress-track"><div class="progress-fill" style="width:${progress}%"></div></div>`;
-
-    document.getElementById('cartSubtotalVal').textContent = fmtMoney(subtotal);
-    document.getElementById('cartDiscountRow').style.display = state.promoApplied ? 'flex' : 'none';
-    document.getElementById('cartDiscountVal').innerHTML = `<span class="ltr-num">-${fmtNum(discount)}</span> ${t('currency')}`;
-    document.getElementById('cartShippingVal').textContent = shipping === 0 ? t('freeLabel') : fmtMoney(shipping);
-    document.getElementById('cartTotalVal').textContent = fmtMoney(grandTotal);
   }
 
   function escapeHtml(str) {
@@ -1101,12 +819,15 @@
 
   // ---------- Event Wiring ----------
   function bindEvents() {
-    document.getElementById('langToggle').addEventListener('click', () => {
+    const switchLanguage = () => {
       state.lang = state.lang === 'ar' ? 'en' : 'ar';
       saveStorage('nero_lang', state.lang);
       applyLanguage();
       showToast(t('langSwitchedToast'));
-    });
+    };
+    document.getElementById('langToggle').addEventListener('click', switchLanguage);
+    const brandLangBtn = document.getElementById('nero-lang-toggle');
+    if (brandLangBtn) brandLangBtn.addEventListener('click', switchLanguage);
 
     const mobileBtn = document.getElementById('mobileMenuBtn');
     const mobileNav = document.getElementById('mobileNav');
@@ -1126,11 +847,6 @@
       renderProducts();
     });
 
-    document.getElementById('sortSelect').addEventListener('change', (e) => {
-      state.sort = e.target.value;
-      renderProducts();
-    });
-
     // Footer category jumps
     document.querySelectorAll('[data-cat-jump]').forEach((link) => {
       link.addEventListener('click', () => {
@@ -1140,43 +856,10 @@
       });
     });
 
-    // Calculator bindings
-    document.getElementById('calcProduct').addEventListener('change', (e) => {
-      state.calc.productId = e.target.value;
-      updateCalculatorSummary();
-    });
-    document.getElementById('calcPaper').addEventListener('change', (e) => {
-      state.calc.paperId = e.target.value;
-      updateCalculatorSummary();
-    });
-    document.getElementById('calcAddToCartBtn').addEventListener('click', () => {
-      const res = computePricing(
-        state.calc.productId,
-        state.calc.paperId,
-        state.calc.qty,
-        state.calc.finishId,
-        state.calc.speedId
-      );
-      addToCart({
-        key: `${res.product.id}|${res.paper.id}|${res.qty}|${res.finish.id}|${res.speed.id}|`,
-        productId: res.product.id,
-        paperId: res.paper.id,
-        qty: res.qty,
-        finishId: res.finish.id,
-        speedId: res.speed.id,
-        packPrice: res.total,
-        artwork: '',
-      });
-      openCart();
-    });
-
     // Product modal bindings
     document.getElementById('modalCloseBtn').addEventListener('click', closeProductModal);
     document.getElementById('productModalBackdrop').addEventListener('click', (e) => {
       if (e.target === e.currentTarget) closeProductModal();
-    });
-    ['modalPaperSelect', 'modalFinishSelect', 'modalQtySelect', 'modalSpeedSelect'].forEach((id) => {
-      document.getElementById(id).addEventListener('change', updateModalPrice);
     });
     document.getElementById('artworkFileInput').addEventListener('change', (e) => {
       const file = e.target.files && e.target.files[0];
@@ -1191,15 +874,13 @@
       const finishId = document.getElementById('modalFinishSelect').value;
       const qty = Number(document.getElementById('modalQtySelect').value);
       const speedId = document.getElementById('modalSpeedSelect').value;
-      const res = computePricing(state.activeModalProductId, paperId, qty, finishId, speedId);
       addToCart({
-        key: `${res.product.id}|${paperId}|${qty}|${finishId}|${speedId}|${state.activeModalArtwork}`,
-        productId: res.product.id,
+        key: `${state.activeModalProductId}|${paperId}|${qty}|${finishId}|${speedId}|${state.activeModalArtwork}`,
+        productId: state.activeModalProductId,
         paperId,
         qty,
         finishId,
         speedId,
-        packPrice: res.total,
         artwork: state.activeModalArtwork,
       });
       closeProductModal();
@@ -1211,36 +892,16 @@
     document.getElementById('cartCloseBtn').addEventListener('click', closeCart);
     document.getElementById('cartBackdrop').addEventListener('click', closeCart);
 
-    document.getElementById('applyPromoBtn').addEventListener('click', () => {
-      const code = document.getElementById('promoInput').value.trim().toUpperCase();
-      if (code === PROMO_CODE_VALID) {
-        state.promoApplied = true;
-        document.getElementById('promoHint').textContent = t('promoAppliedText');
-        document.getElementById('promoHint').classList.add('promo-applied');
-        showToast(t('promoAppliedToast'));
-        renderCart();
-      } else {
-        showToast(t('promoInvalidToast'));
-      }
-    });
-
     document.getElementById('checkoutBtn').addEventListener('click', () => {
       if (!state.cart.length) return;
-      const subtotal = state.cart.reduce((acc, i) => acc + i.packPrice * i.sets, 0);
-      const discount = state.promoApplied ? Math.round(subtotal * PROMO_DISCOUNT_RATE) : 0;
-      const afterDiscount = subtotal - discount;
-      const shipping = afterDiscount >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING_FEE;
-      const grandTotal = afterDiscount + shipping;
       const itemCount = state.cart.reduce((acc, i) => acc + i.sets, 0);
       const refNum = Math.floor(1000 + Math.random() * 9000);
 
       document.getElementById('orderRefCode').textContent = `NRO-2026-${refNum}`;
-      document.getElementById('orderSummaryLine').textContent = t('orderSummaryLine')(itemCount, fmtNum(grandTotal));
+      document.getElementById('orderSummaryLine').textContent = t('orderSummaryLine')(itemCount);
 
       state.cart = [];
-      state.promoApplied = false;
       saveStorage('nero_cart', state.cart);
-      document.getElementById('promoInput').value = '';
       renderCart();
       closeCart();
       document.getElementById('orderModalBackdrop').classList.add('open');
