@@ -382,8 +382,8 @@
             فريقنا يتعامل مع عقود الشركات، باقات المعارض، وتصنيع علب التغليف بمقاسات وخطوط تكسير مخصصة بالكامل.
           </p>
           <div class="inquiry-note">
-            <div><span data-i18n="inqEmailLabel">البريد الإلكتروني:</span> <strong class="ltr-num">orders@neroprint.eg</strong></div>
             <div><span data-i18n="inqPhoneLabel">الهاتف / واتساب:</span> <strong class="ltr-num">+20 2 2514 8820</strong></div>
+            <div id="inqWhatsAppRow" hidden><span data-i18n="inqWhatsAppLabel">واتساب الطلبات:</span> <a class="ltr-num" id="inqWhatsAppContact" href="#" target="_blank" rel="noopener"></a></div>
             <div><span data-i18n="inqHoursLabel">مواعيد التشغيل:</span> <span data-i18n="inqHoursVal">السبت – الخميس، 9:00 ص – 7:00 م</span></div>
           </div>
         </div>
@@ -409,6 +409,13 @@
           <div class="field span-2">
             <label class="field-label" for="inqNotes" data-i18n="inqNotesLabel">تفاصيل المقاس والكمية</label>
             <textarea class="dark-textarea" id="inqNotes" rows="3" required></textarea>
+          </div>
+          <div class="field span-2" id="inquiryResult" hidden>
+            <div class="inquiry-result">
+              <p class="inquiry-result-ref" id="inquiryResultRef"></p>
+              <p class="inquiry-result-text" id="inquiryResultText"></p>
+              <a class="btn btn-vermilion btn-full" id="inquiryWhatsAppLink" target="_blank" rel="noopener" hidden></a>
+            </div>
           </div>
           <div class="field span-2">
             <button type="submit" class="btn btn-vermilion btn-full" id="inqSubmitBtn" data-i18n="inqSubmit">إرسال طلب عرض السعر</button>
@@ -463,7 +470,7 @@
           <ul>
             <li data-i18n="footerAddr1">المنطقة الصناعية، القاهرة الجديدة</li>
             <li data-i18n="footerAddr2">شحن لجميع محافظات مصر</li>
-            <li class="mono">orders@neroprint.eg</li>
+            <li id="footerWhatsAppRow" hidden><a class="mono" id="footerWhatsAppLink" href="#" target="_blank" rel="noopener"></a></li>
           </ul>
         </div>
       </div>
@@ -531,18 +538,24 @@
     </div>
   </div>
 
-  <!-- Order Confirmation Modal -->
+  <!-- Order Handoff Modal (the order leaves the page on WhatsApp) -->
   <div class="modal-backdrop" id="orderModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
     <div class="modal-dialog compact">
       <button type="button" class="modal-close" id="orderModalCloseBtn" aria-label="Close confirmation">&times;</button>
-      <div style="width:48px;height:48px;border-radius:4px;background:var(--success-bg);color:var(--success);display:inline-flex;align-items:center;justify-content:center;margin-inline:auto;margin-bottom:1rem;font-size:1.4rem;">✓</div>
-      <h3 class="modal-title" id="orderModalTitle" style="padding-inline-end:0;" data-i18n="orderSuccessTitle">تم تسجيل طلبك بنجاح</h3>
-      <p class="modal-desc" style="margin-top:0.4rem;" data-i18n="orderSuccessDesc">
-        ده تأكيد تجريبي للطلب — عند ربط بوابة الدفع والشحن سيتحوّل الطلب مباشرة لفريق التشغيل.
+      <div class="order-handoff-icon" aria-hidden="true">↗</div>
+      <h3 class="modal-title" id="orderModalTitle" style="padding-inline-end:0;" data-i18n="orderReadyTitle">طلبك جاهز — أرسله على واتساب</h3>
+      <p class="modal-desc" style="margin-top:0.4rem;" data-i18n="orderReadyDesc">
+        الطلب لسه ما وصلش للمطبعة: ده ملخص الطلب، والزر تحت بيفتح واتساب برسالة فيها كل التفاصيل والمرجع.
       </p>
       <div class="order-code-pill" id="orderRefCode">NRO-2026-0000</div>
-      <p class="mono" style="font-size:0.84rem;color:var(--text-on-light-muted);margin-bottom:1.4rem;" id="orderSummaryLine"></p>
-      <button type="button" class="btn btn-primary-light btn-full" id="orderDoneBtn" data-i18n="orderDoneBtn">العودة للمتجر</button>
+      <p class="mono" style="font-size:0.84rem;color:var(--text-on-light-muted);margin-bottom:0.9rem;" id="orderSummaryLine"></p>
+      <ul class="order-details" id="orderDetails"></ul>
+      <div class="order-handoff-actions">
+        <a class="btn btn-vermilion btn-full" id="orderWhatsAppLink" target="_blank" rel="noopener" hidden></a>
+        <p class="order-handoff-note" id="orderPopupHint" hidden></p>
+        <button type="button" class="btn btn-outline-light btn-sm btn-full" id="orderClearCartBtn" hidden></button>
+        <button type="button" class="btn btn-outline-light btn-sm btn-full" id="orderDoneBtn" data-i18n="orderDoneBtn">العودة للمتجر</button>
+      </div>
     </div>
   </div>
 

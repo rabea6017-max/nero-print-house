@@ -7,6 +7,17 @@
 (function () {
   'use strict';
 
+  // ==========================================================================
+  // ORDER ROUTING — the ONE place the shop's WhatsApp number is set.
+  // Replace the placeholder below with the real number in full international
+  // format: digits only, no "+", no spaces, no leading zero.
+  //   Egypt mobile 01X XXXX XXXX  ->  '20' + the number without the leading 0
+  // While this stays a placeholder the site shows an honest "not set up yet"
+  // message instead of a broken WhatsApp link, and sends nothing.
+  // Nothing else in this file may hardcode the number.
+  // ==========================================================================
+  const ORDER_WHATSAPP_NUMBER = '000000000000'; // TODO: the shop's WhatsApp number
+
   // ---------- Translations ----------
   const I18N = {
     ar: {
@@ -57,7 +68,6 @@
       inqTitle: 'تحتاج كميات كبيرة أو مقاسات خاصة؟',
       inqSubtitle:
         'فريقنا يتعامل مع عقود الشركات، باقات المعارض، وتصنيع علب التغليف بمقاسات وخطوط تكسير مخصصة بالكامل.',
-      inqEmailLabel: 'البريد الإلكتروني:',
       inqPhoneLabel: 'الهاتف / واتساب:',
       inqHoursLabel: 'مواعيد التشغيل:',
       inqHoursVal: 'السبت – الخميس، 9:00 ص – 7:00 م',
@@ -74,7 +84,15 @@
       inqNotesLabel: 'تفاصيل المقاس والكمية',
       inqNotesPlaceholder: 'اكتب المقاس التقريبي، الكمية المطلوبة، وأي تشطيب خاص...',
       inqSubmit: 'إرسال طلب عرض السعر',
-      inqSentToast: 'تم استلام طلبك بنجاح! سيتواصل معك فريق المبيعات خلال ساعات عمل.',
+      inqSubmitAgain: 'تحديث الرسالة',
+      inqSentToast: 'طلبك جاهز — أرسله على واتساب',
+      inqWhatsAppLabel: 'واتساب الطلبات:',
+      inqRefLabel: 'المرجع:',
+      inqReadyDesc:
+        'طلبك جاهز ولم يُرسل بعد. الزر تحت بيفتح واتساب برسالة فيها بياناتك ونوع المشروع والتفاصيل والمرجع — ابعت الرسالة وهنرد عليك.',
+      inqWhatsAppBtn: 'ابعت الطلب على واتساب',
+      inqNotSetDesc:
+        'طلبك جاهز ولم يُرسل. رقم واتساب المطبعة لسه مش متسجل على الموقع، فمفيش رابط إرسال — بياناتك لسه في الفورم.',
       footerDesc:
         'مطبعة حديثة متخصصة في المطبوعات التجارية، التغليف الفاخر، والهدايا المؤسسية بمعايير جودة دقيقة.',
       footerColShop: 'الأقسام',
@@ -108,9 +126,15 @@
       checkoutBtn: 'إتمام الطلب',
       addedToast: (title) => `تمت إضافة "${title}" إلى السلة`,
       langSwitchedToast: 'تم التحويل إلى اللغة العربية',
-      orderSuccessTitle: 'تم تسجيل طلبك بنجاح',
-      orderSuccessDesc:
-        'ده تأكيد تجريبي للطلب — عند ربط بوابة الدفع والشحن سيتحوّل الطلب مباشرة لفريق التشغيل.',
+      orderReadyTitle: 'طلبك جاهز — أرسله على واتساب',
+      orderReadyDesc:
+        'الطلب لسه ما وصلش للمطبعة: ده ملخص الطلب، والزر تحت بيفتح واتساب برسالة فيها كل التفاصيل والمرجع. ابعت الرسالة وهنأكدلك الطلب وموعد التسليم.',
+      orderWhatsAppBtn: 'ابعت الطلب على واتساب',
+      orderPopupHint: 'لو نافذة واتساب ما فتحتش (بعض المتصفحات بتمنع النوافذ)، اضغط الزر تاني.',
+      orderClearCartBtn: 'تم إرسال الطلب — تفريغ سلة الطلبات',
+      orderNotSetTitle: 'طلبك جاهز — بس واتساب المطبعة مش متسجل',
+      orderNotSetDesc:
+        'ده ملخص الطلب. رقم واتساب المطبعة لسه مش متسجل على الموقع، فمفيش رابط إرسال — الطلب لم يُرسل.',
       orderSummaryLine: (count) => `${count} بند`,
       orderDoneBtn: 'العودة للمتجر',
       specArt: 'ملف التصميم',
@@ -163,7 +187,6 @@
       inqTitle: 'Need custom die-lines or high-volume runs?',
       inqSubtitle:
         'Our account desk handles corporate retainers, exhibition kits, and custom-sized rigid packaging production.',
-      inqEmailLabel: 'Email:',
       inqPhoneLabel: 'Phone / WhatsApp:',
       inqHoursLabel: 'Press Hours:',
       inqHoursVal: 'Sat – Thu, 9:00 AM – 7:00 PM',
@@ -180,7 +203,15 @@
       inqNotesLabel: 'Dimensions, Quantity & Notes',
       inqNotesPlaceholder: 'Share approximate size, quantity tier, and finishing preferences...',
       inqSubmit: 'Submit Quote Request',
-      inqSentToast: 'Request received! Our production desk will follow up within business hours.',
+      inqSubmitAgain: 'Update the message',
+      inqSentToast: 'Your request is ready — send it on WhatsApp',
+      inqWhatsAppLabel: 'Orders WhatsApp:',
+      inqRefLabel: 'Reference:',
+      inqReadyDesc:
+        'Your request is ready and has not been sent yet. The button below opens WhatsApp with your details, project type, notes and reference — send the message and we will reply.',
+      inqWhatsAppBtn: 'Send the request on WhatsApp',
+      inqNotSetDesc:
+        "Your request is ready and not sent. The shop's WhatsApp number is not set on this site yet, so there is no send link — your details are still in the form.",
       footerDesc:
         'Modern commercial print house specializing in business stationery, rigid packaging, and calibrated brand print.',
       footerColShop: 'Departments',
@@ -214,9 +245,15 @@
       checkoutBtn: 'Proceed to Order',
       addedToast: (title) => `Added "${title}" to cart`,
       langSwitchedToast: 'Switched to English',
-      orderSuccessTitle: 'Order Registered',
-      orderSuccessDesc:
-        'Demo confirmation only — once connected to a payment & courier API, orders route directly to production.',
+      orderReadyTitle: 'Your order is ready — send it on WhatsApp',
+      orderReadyDesc:
+        'Nothing has reached the press yet. This is your order summary; the button below opens WhatsApp with every detail and the reference filled in. Send the message and we will confirm the order and the delivery date.',
+      orderWhatsAppBtn: 'Send the order on WhatsApp',
+      orderPopupHint: 'If the WhatsApp window did not open (some browsers block it), press the button again.',
+      orderClearCartBtn: 'Order sent — empty the basket',
+      orderNotSetTitle: 'Your order is ready — but the shop WhatsApp is not set up',
+      orderNotSetDesc:
+        "This is your order summary. The shop's WhatsApp number is not set on this site yet, so there is no send link — nothing was sent.",
       orderSummaryLine: (count) => `${count} item(s)`,
       orderDoneBtn: 'Back to Store',
       specArt: 'Artwork',
@@ -504,6 +541,106 @@
     toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
   }
 
+  // ---------- WhatsApp order handoff ----------
+  // The site has no backend: an order or a quote leaves the page as a wa.me
+  // deep link carrying the full details, and the confirmation UI says so.
+  function isWhatsAppConfigured() {
+    return /^[1-9]\d{7,14}$/.test(ORDER_WHATSAPP_NUMBER);
+  }
+
+  function whatsAppLink(message) {
+    return `https://wa.me/${ORDER_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  }
+
+  function makeReference(prefix) {
+    const year = new Date().getFullYear();
+    const n = Math.floor(1000 + Math.random() * 9000);
+    return `${prefix}-${year}-${n}`;
+  }
+
+  function buildOrderMessage(ref, items) {
+    const lang = state.lang;
+    const ar = lang === 'ar';
+    const lines = [ar ? 'طلب جديد من موقع Nero' : 'New order from the Nero website', `${t('inqRefLabel')} ${ref}`, ''];
+    items.forEach((item, idx) => {
+      const p = PRODUCTS.find((x) => x.id === item.productId);
+      if (!p) return;
+      const s = PAPER_STOCKS.find((x) => x.id === item.paperId);
+      const f = FINISHES.find((x) => x.id === item.finishId);
+      const sp = SPEEDS.find((x) => x.id === item.speedId);
+      const unit = ar ? 'قطعة' : 'pcs';
+      lines.push(`${idx + 1}. ${p.title[lang]} (${p.sku})`);
+      const qtyLine = `${item.qty.toLocaleString('en-US')} ${unit}` + (item.sets > 1 ? ` × ${item.sets}` : '');
+      lines.push(`   ${ar ? 'الكمية' : 'Quantity'}: ${qtyLine}`);
+      if (s) lines.push(`   ${t('modalPaperLabel')}: ${s.name[lang]}`);
+      if (f) lines.push(`   ${t('modalFinishLabel')}: ${f.label[lang]}`);
+      if (sp) lines.push(`   ${t('modalSpeedLabel')}: ${sp.label[lang]}`);
+      if (item.artwork) lines.push(`   ${t('specArt')}: ${item.artwork}`);
+      if (item.notes) lines.push(`   ${t('modalNotesLabel')}: ${item.notes}`);
+    });
+    lines.push('');
+    lines.push(ar ? 'برجاء تأكيد الطلب وموعد التسليم.' : 'Please confirm the order and the delivery date.');
+    return lines.join('\n');
+  }
+
+  function buildQuoteMessage(ref, data) {
+    const ar = state.lang === 'ar';
+    return [
+      ar ? 'طلب عرض سعر من موقع Nero' : 'Quote request from the Nero website',
+      `${t('inqRefLabel')} ${ref}`,
+      '',
+      `${t('inqNameLabel')}: ${data.name}`,
+      `${t('inqContactLabel')}: ${data.contact}`,
+      `${t('inqProjectLabel')}: ${data.projectType}`,
+      `${t('inqNotesLabel')}: ${data.notes}`,
+      '',
+      ar ? 'برجاء التواصل لتأكيد العرض.' : 'Please get in touch to confirm the quote.',
+    ].join('\n');
+  }
+
+  function orderDetailsHtml(items) {
+    const lang = state.lang;
+    const ar = lang === 'ar';
+    return items
+      .map((item) => {
+        const p = PRODUCTS.find((x) => x.id === item.productId);
+        if (!p) return '';
+        const s = PAPER_STOCKS.find((x) => x.id === item.paperId);
+        const f = FINISHES.find((x) => x.id === item.finishId);
+        const sp = SPEEDS.find((x) => x.id === item.speedId);
+        const bits = [`${item.qty.toLocaleString('en-US')} ${ar ? 'قطعة' : 'pcs'}` + (item.sets > 1 ? ` × ${item.sets}` : '')];
+        if (s) bits.push(s.name[lang]);
+        if (f) bits.push(f.label[lang]);
+        if (sp) bits.push(sp.label[lang]);
+        if (item.artwork) bits.push(`${t('specArt')}: ${item.artwork}`);
+        if (item.notes) bits.push(`${t('modalNotesLabel')}: ${item.notes}`);
+        return `<li><strong>${escapeHtml(p.title[lang])} — ${p.sku}</strong><span>${bits.map((b) => escapeHtml(b)).join(' · ')}</span></li>`;
+      })
+      .join('');
+  }
+
+  function setCopy(el, key) {
+    el.setAttribute('data-i18n', key);
+    el.textContent = t(key);
+  }
+
+  function renderWhatsAppContacts() {
+    const configured = isWhatsAppConfigured();
+    const display = `+${ORDER_WHATSAPP_NUMBER}`;
+    [
+      ['inqWhatsAppRow', 'inqWhatsAppContact'],
+      ['footerWhatsAppRow', 'footerWhatsAppLink'],
+    ].forEach(([rowId, linkId]) => {
+      const row = document.getElementById(rowId);
+      const link = document.getElementById(linkId);
+      if (!row || !link) return;
+      row.hidden = !configured;
+      if (!configured) return;
+      link.href = `https://wa.me/${ORDER_WHATSAPP_NUMBER}`;
+      link.textContent = display;
+    });
+  }
+
   // ---------- Brand Section (bilingual AR / EN) ----------
   function applyBrandSectionLang() {
     const section = document.getElementById('nero-brand-section');
@@ -548,6 +685,7 @@
     renderSpecsTable();
     renderWorkflow();
     renderCart();
+    renderWhatsAppContacts();
 
     if (state.activeModalProductId) {
       populateModal(state.activeModalProductId);
@@ -776,13 +914,14 @@
         const s = PAPER_STOCKS.find((x) => x.id === item.paperId);
         const f = FINISHES.find((x) => x.id === item.finishId);
         const artLine = item.artwork ? `<br>${t('specArt')}: <span class="mono">${escapeHtml(item.artwork)}</span>` : '';
+        const notesLine = item.notes ? `<br>${t('modalNotesLabel')}: ${escapeHtml(item.notes)}` : '';
         return `
           <div class="cart-item">
             <img src="${p.image}" alt="${p.title[state.lang]}" />
             <div>
               <div class="cart-item-title">${p.title[state.lang]}</div>
               <div class="cart-item-specs">
-                ${item.qty.toLocaleString('en-US')} ${state.lang === 'ar' ? 'قطعة' : 'pcs'} • ${s.name[state.lang]} • ${f.label[state.lang]}${artLine}
+                ${item.qty.toLocaleString('en-US')} ${state.lang === 'ar' ? 'قطعة' : 'pcs'} • ${s.name[state.lang]} • ${f.label[state.lang]}${artLine}${notesLine}
               </div>
               <div class="cart-item-controls">
                 <div class="qty-stepper">
@@ -815,6 +954,75 @@
 
   function escapeHtml(str) {
     return str.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  // ---------- Order & quote handoff (no backend: WhatsApp carries the data) ----------
+  function openOrderHandoff() {
+    const items = state.cart.map((item) => ({ ...item }));
+    const itemCount = items.reduce((acc, item) => acc + item.sets, 0);
+    const ref = makeReference('NRO');
+    const message = buildOrderMessage(ref, items);
+
+    document.getElementById('orderRefCode').textContent = ref;
+    document.getElementById('orderSummaryLine').textContent = t('orderSummaryLine')(itemCount);
+    document.getElementById('orderDetails').innerHTML = orderDetailsHtml(items);
+
+    const link = document.getElementById('orderWhatsAppLink');
+    const hint = document.getElementById('orderPopupHint');
+    const title = document.getElementById('orderModalTitle');
+    const desc = document.querySelector('#orderModalBackdrop .modal-desc');
+    const clearBtn = document.getElementById('orderClearCartBtn');
+    link.textContent = t('orderWhatsAppBtn');
+    hint.textContent = t('orderPopupHint');
+    clearBtn.textContent = t('orderClearCartBtn');
+    clearBtn.hidden = !items.length;
+
+    closeCart();
+    document.getElementById('orderModalBackdrop').classList.add('open');
+    document.body.style.overflow = 'hidden';
+
+    if (isWhatsAppConfigured()) {
+      setCopy(title, 'orderReadyTitle');
+      setCopy(desc, 'orderReadyDesc');
+      const url = whatsAppLink(message);
+      link.href = url;
+      link.hidden = false;
+      hint.hidden = false;
+      window.open(url, '_blank', 'noopener');
+    } else {
+      setCopy(title, 'orderNotSetTitle');
+      setCopy(desc, 'orderNotSetDesc');
+      link.removeAttribute('href');
+      link.hidden = true;
+      hint.hidden = true;
+      console.warn('NERO: ORDER_WHATSAPP_NUMBER is still a placeholder — nothing was sent.');
+    }
+  }
+
+  function showQuoteHandoff(ref, message) {
+    const link = document.getElementById('inquiryWhatsAppLink');
+    const text = document.getElementById('inquiryResultText');
+    document.getElementById('inquiryResultRef').textContent = `${t('inqRefLabel')} ${ref}`;
+    link.textContent = t('inqWhatsAppBtn');
+    document.getElementById('inquiryResult').hidden = false;
+
+    if (isWhatsAppConfigured()) {
+      text.textContent = t('inqReadyDesc');
+      const url = whatsAppLink(message);
+      link.href = url;
+      link.hidden = false;
+      window.open(url, '_blank', 'noopener');
+    } else {
+      text.textContent = t('inqNotSetDesc');
+      link.removeAttribute('href');
+      link.hidden = true;
+      console.warn('NERO: ORDER_WHATSAPP_NUMBER is still a placeholder — nothing was sent.');
+    }
+    const submitBtn = document.getElementById('inqSubmitBtn');
+    submitBtn.className = 'btn btn-outline-dark btn-full';
+    submitBtn.setAttribute('data-i18n', 'inqSubmitAgain');
+    submitBtn.textContent = t('inqSubmitAgain');
+    showToast(t('inqSentToast'));
   }
 
   // ---------- Event Wiring ----------
@@ -874,14 +1082,16 @@
       const finishId = document.getElementById('modalFinishSelect').value;
       const qty = Number(document.getElementById('modalQtySelect').value);
       const speedId = document.getElementById('modalSpeedSelect').value;
+      const notes = document.getElementById('modalNotesInput').value.trim();
       addToCart({
-        key: `${state.activeModalProductId}|${paperId}|${qty}|${finishId}|${speedId}|${state.activeModalArtwork}`,
+        key: `${state.activeModalProductId}|${paperId}|${qty}|${finishId}|${speedId}|${state.activeModalArtwork}|${notes}`,
         productId: state.activeModalProductId,
         paperId,
         qty,
         finishId,
         speedId,
         artwork: state.activeModalArtwork,
+        notes,
       });
       closeProductModal();
       openCart();
@@ -894,31 +1104,41 @@
 
     document.getElementById('checkoutBtn').addEventListener('click', () => {
       if (!state.cart.length) return;
-      const itemCount = state.cart.reduce((acc, i) => acc + i.sets, 0);
-      const refNum = Math.floor(1000 + Math.random() * 9000);
+      openOrderHandoff();
+    });
 
-      document.getElementById('orderRefCode').textContent = `NRO-2026-${refNum}`;
-      document.getElementById('orderSummaryLine').textContent = t('orderSummaryLine')(itemCount);
-
+    document.getElementById('orderClearCartBtn').addEventListener('click', () => {
       state.cart = [];
       saveStorage('nero_cart', state.cart);
       renderCart();
-      closeCart();
-      document.getElementById('orderModalBackdrop').classList.add('open');
+      document.getElementById('orderModalBackdrop').classList.remove('open');
+      document.body.style.overflow = '';
     });
 
-    const closeOrderModal = () => document.getElementById('orderModalBackdrop').classList.remove('open');
+    const closeOrderModal = () => {
+      document.getElementById('orderModalBackdrop').classList.remove('open');
+      document.body.style.overflow = '';
+    };
     document.getElementById('orderModalCloseBtn').addEventListener('click', closeOrderModal);
     document.getElementById('orderDoneBtn').addEventListener('click', closeOrderModal);
     document.getElementById('orderModalBackdrop').addEventListener('click', (e) => {
       if (e.target === e.currentTarget) closeOrderModal();
     });
 
-    // B2B Inquiry form
+    // B2B Inquiry form — the request leaves the page as a WhatsApp message.
     document.getElementById('inquiryForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      e.target.reset();
-      showToast(t('inqSentToast'));
+      const name = document.getElementById('inqName').value.trim();
+      const contact = document.getElementById('inqPhone').value.trim();
+      const typeSel = document.getElementById('inqType');
+      const projectType = typeSel.options[typeSel.selectedIndex]
+        ? typeSel.options[typeSel.selectedIndex].textContent.trim()
+        : '';
+      const notes = document.getElementById('inqNotes').value.trim();
+      if (!name || !contact || !notes) return;
+
+      const ref = makeReference('NRO-Q');
+      showQuoteHandoff(ref, buildQuoteMessage(ref, { name, contact, projectType, notes }));
     });
 
     // Escape closes active overlays

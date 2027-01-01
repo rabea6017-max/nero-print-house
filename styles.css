@@ -204,6 +204,11 @@ a {
   color: var(--text-on-light-muted);
 }
 
+/* The hidden attribute must beat component display rules (.btn, .field, ...) */
+[hidden] {
+  display: none !important;
+}
+
 /* Buttons */
 .btn {
   display: inline-flex;
@@ -1312,6 +1317,117 @@ html[dir="rtl"] .hero-title {
   font-size: 1.05rem;
   font-weight: 700;
   color: var(--ink-950);
+}
+
+/* Order handoff (WhatsApp) modal */
+.order-handoff-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 4px;
+  background: rgba(217, 72, 38, 0.1);
+  color: var(--vermilion);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-inline: auto;
+  margin-bottom: 1rem;
+  font-size: 1.4rem;
+}
+
+.order-details {
+  list-style: none;
+  margin: 0 0 1.1rem;
+  padding: 0.85rem 1rem;
+  background: var(--paper-50);
+  border: 1px solid var(--paper-line);
+  border-radius: var(--radius-sm);
+  text-align: start;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--text-on-light-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-height: 32vh;
+  overflow-y: auto;
+}
+
+@media (max-width: 768px) {
+  /* On a phone the whole dialog scrolls, so the order list is never cut mid-line. */
+  .modal-dialog.compact {
+    overflow-y: auto;
+  }
+
+  .order-details {
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+.order-details li strong {
+  display: block;
+  color: var(--ink-950);
+  font-size: 0.88rem;
+}
+
+.order-details li span {
+  display: block;
+  margin-top: 0.15rem;
+}
+
+#orderWhatsAppLink,
+#inquiryWhatsAppLink {
+  /* these labels are long: let them wrap on a 390px phone instead of overflowing */
+  white-space: normal;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.order-handoff-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.order-handoff-note {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--text-on-light-muted);
+}
+
+/* Quote request handoff panel */
+.inquiry-result {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--ink-line-strong);
+  border-radius: var(--radius-sm);
+  text-align: start;
+}
+
+.inquiry-result-ref {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--paper-0);
+}
+
+.inquiry-result-text {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: var(--text-on-dark-muted);
+}
+
+.inquiry-note a {
+  color: var(--paper-0);
+  font-family: var(--font-mono);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* ==========================================================================
