@@ -884,43 +884,6 @@ html[dir="rtl"] .hero-title {
 
 /* Quote Summary Ticket */
 /* ==========================================================================
-   Workflow Steps
-   ========================================================================== */
-.workflow-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.5rem;
-  border-top: 1px solid var(--paper-line);
-  padding-top: 2.25rem;
-}
-
-.workflow-step {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-}
-
-.step-num {
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--vermilion);
-  letter-spacing: 0.06em;
-}
-
-.step-title {
-  font-size: 1.08rem;
-  font-weight: 700;
-  color: var(--ink-950);
-}
-
-.step-desc {
-  font-size: 0.88rem;
-  color: var(--text-on-light-muted);
-  line-height: 1.6;
-}
-
-/* ==========================================================================
    B2B Quote Inquiry & Footer
    ========================================================================== */
 .inquiry-band {
@@ -970,7 +933,7 @@ html[dir="rtl"] .hero-title {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  grid-template-columns: 1.4fr 1fr 1fr;
   gap: 2.25rem;
   padding-bottom: 2.5rem;
   border-bottom: 1px solid var(--ink-line);
@@ -1559,10 +1522,6 @@ html[dir="rtl"] .toast.show {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .workflow-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1656,7 +1615,6 @@ html[dir="rtl"] .toast.show {
   }
 
   .product-grid,
-  .workflow-grid,
   .footer-grid {
     grid-template-columns: minmax(0, 1fr);
   }

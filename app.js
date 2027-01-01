@@ -25,7 +25,6 @@
       brandName: 'Nero',
       brandSub: 'نيرو للطباعة',
       navCatalog: 'المنتجات',
-      navWorkflow: 'خطوات التنفيذ',
       navQuote: 'طلبات الشركات',
       heroIndex: 'أوفست وديجيتال • القاهرة',
       heroTitle: 'مطبوعات بدقة صناعية وهوية واضحة',
@@ -46,9 +45,7 @@
       resetFilters: 'عرض جميع المنتجات',
       daysUnit: (d) => `${d} أيام عمل`,
       hoursUnit: (h) => `${h} ساعة`,
-      flowIndex: '02 / خطوات العمل',
-      flowTitle: 'من الملف إلى باب مكتبك في 4 خطوات',
-      inqIndex: '03 / طلبات الشركات',
+      inqIndex: '02 / طلبات الشركات',
       inqTitle: 'تحتاج كميات كبيرة أو مقاسات خاصة؟',
       inqSubtitle:
         'فريقنا يتعامل مع عقود الشركات، باقات المعارض، وتصنيع علب التغليف بمقاسات وخطوط تكسير مخصصة بالكامل.',
@@ -80,7 +77,6 @@
       footerDesc:
         'مطبعة حديثة متخصصة في المطبوعات التجارية، التغليف الفاخر، والهدايا المؤسسية بمعايير جودة دقيقة.',
       footerColShop: 'الأقسام',
-      footerColTools: 'أدوات',
       footerColLocation: 'الورشة والتسليم',
       catAll: 'الكل',
       catStationery: 'هوية وقرطاسية',
@@ -128,7 +124,6 @@
       brandName: 'Nero',
       brandSub: 'PRINT HOUSE • CAIRO',
       navCatalog: 'Products',
-      navWorkflow: 'Workflow',
       navQuote: 'Corporate',
       heroIndex: 'OFFSET & DIGITAL PRESS • CAIRO',
       heroTitle: 'Industrial-grade printing, built for sharp brands',
@@ -149,9 +144,7 @@
       resetFilters: 'Show All Products',
       daysUnit: (d) => `${d} business days`,
       hoursUnit: (h) => `${h} hrs`,
-      flowIndex: '02 / WORKFLOW',
-      flowTitle: 'From print-ready file to delivery in 4 steps',
-      inqIndex: '03 / CORPORATE ORDERS',
+      inqIndex: '02 / CORPORATE ORDERS',
       inqTitle: 'Need custom die-lines or high-volume runs?',
       inqSubtitle:
         'Our account desk handles corporate retainers, exhibition kits, and custom-sized rigid packaging production.',
@@ -183,7 +176,6 @@
       footerDesc:
         'Modern commercial print house specializing in business stationery, rigid packaging, and calibrated brand print.',
       footerColShop: 'Departments',
-      footerColTools: 'Tools',
       footerColLocation: 'Workshop & Shipping',
       catAll: 'All',
       catStationery: 'Stationery',
@@ -433,41 +425,6 @@
 
   const QTY_TIERS = [100, 250, 500, 1000, 2500];
 
-  const WORKFLOW_STEPS = [
-    {
-      num: '01',
-      title: { ar: 'اختر المنتج والمواصفات', en: 'Configure Specs' },
-      desc: {
-        ar: 'حدّد الخامة، الوزن، التشطيب والكمية عبر الكتالوج أو حاسبة التسعير الفورية.',
-        en: 'Select format, paper weight, finishing, and run quantity with instant transparent pricing.',
-      },
-    },
-    {
-      num: '02',
-      title: { ar: 'مراجعة فنية للملف', en: 'Pre-Press Audit' },
-      desc: {
-        ar: 'نفحص الهوامش، دقة الصور، وفصل ألوان CMYK قبل اعتماد التشغيل لتفادي أي خطأ.',
-        en: 'We verify bleed margins, image resolution, and color profiles before plate output.',
-      },
-    },
-    {
-      num: '03',
-      title: { ar: 'الطباعة والتشطيب', en: 'Offset & Finishing' },
-      desc: {
-        ar: 'تشغيل دقيق على خطوط الأوفست أو الديجيتال متبوعاً بالقص، السلوفان، أو البصمة الحرارية.',
-        en: 'Calibrated press run followed by precision die-cutting, lamination, or metallic foiling.',
-      },
-    },
-    {
-      num: '04',
-      title: { ar: 'فحص الجودة والتسليم', en: 'QC & Delivery' },
-      desc: {
-        ar: 'تغليف محكم يحمي الحواف وشحن مباشر لمكتبك في القاهرة أو أي محافظة داخل مصر.',
-        en: 'Protective edge-safe packing dispatched directly to Cairo and all governorates.',
-      },
-    },
-  ];
-
   // ---------- App State ----------
   const state = {
     lang: loadStorage('nero_lang', 'ar'),
@@ -650,7 +607,6 @@
     renderCategories();
     renderProducts();
     applyBrandSectionLang();
-    renderWorkflow();
     renderCart();
     renderWhatsAppContacts();
 
@@ -739,19 +695,6 @@
     grid.querySelectorAll('.js-open-product').forEach((btn) => {
       btn.addEventListener('click', () => openProductModal(btn.getAttribute('data-id')));
     });
-  }
-
-  // ---------- Specs Table & Workflow ----------
-  function renderWorkflow() {
-    const grid = document.getElementById('workflowGrid');
-    grid.innerHTML = WORKFLOW_STEPS.map(
-      (step) => `
-      <div class="workflow-step">
-        <span class="step-num">${step.num}</span>
-        <h3 class="step-title">${step.title[state.lang]}</h3>
-        <p class="step-desc">${step.desc[state.lang]}</p>
-      </div>`
-    ).join('');
   }
 
   // ---------- Product Modal ----------
