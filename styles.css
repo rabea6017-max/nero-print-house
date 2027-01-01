@@ -884,114 +884,6 @@ html[dir="rtl"] .hero-title {
 
 /* Quote Summary Ticket */
 /* ==========================================================================
-   Materials & Technical Specs Table (Clean Hairline Architecture)
-   ========================================================================== */
-.specs-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
-  gap: clamp(2rem, 4vw, 3.5rem);
-  align-items: start;
-}
-
-.spec-table {
-  border-top: 2px solid var(--ink-950);
-}
-
-.spec-row {
-  display: grid;
-  grid-template-columns: 1.35fr 0.75fr 1fr 0.7fr;
-  gap: 1rem;
-  padding: 1.15rem 0.5rem;
-  border-bottom: 1px solid var(--paper-line);
-  align-items: center;
-  font-size: 0.9rem;
-}
-
-.spec-row.header {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--text-on-light-dim);
-  padding-block: 0.8rem;
-  background: var(--paper-50);
-}
-
-.spec-stock-name {
-  font-weight: 700;
-  color: var(--ink-950);
-}
-
-.spec-stock-sub {
-  display: block;
-  font-size: 0.78rem;
-  font-weight: 400;
-  color: var(--text-on-light-muted);
-  margin-top: 0.15rem;
-}
-
-.rigidity-bar {
-  width: 100%;
-  height: 6px;
-  background: var(--paper-100);
-  border-radius: 1px;
-  overflow: hidden;
-}
-
-.rigidity-fill {
-  height: 100%;
-  background: var(--ink-950);
-}
-
-.spec-aside {
-  background: var(--paper-50);
-  border: 1px solid var(--paper-line);
-  border-radius: var(--radius-sm);
-  padding: 1.75rem;
-}
-
-.spec-aside h3 {
-  font-size: 1.12rem;
-  font-weight: 700;
-  margin-bottom: 0.6rem;
-}
-
-.spec-aside p {
-  font-size: 0.9rem;
-  color: var(--text-on-light-muted);
-  margin-bottom: 1.35rem;
-  line-height: 1.65;
-}
-
-.calibration-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-  border-top: 1px solid var(--paper-line);
-  padding-top: 1.25rem;
-}
-
-.cal-item {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  font-size: 0.86rem;
-}
-
-.cal-item span {
-  color: var(--text-on-light-muted);
-}
-
-.cal-item strong {
-  font-family: var(--font-mono);
-  font-weight: 600;
-  color: var(--ink-950);
-  direction: ltr;
-  unicode-bidi: isolate;
-}
-
-/* ==========================================================================
    Workflow Steps
    ========================================================================== */
 .workflow-grid {
@@ -1659,7 +1551,6 @@ html[dir="rtl"] .toast.show {
    ========================================================================== */
 @media (max-width: 1024px) {
   .hero-grid,
-  .specs-grid,
   .inquiry-grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1702,14 +1593,6 @@ html[dir="rtl"] .toast.show {
 
   .modal-options-grid {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .spec-row {
-    grid-template-columns: 1.4fr 0.8fr 0.8fr;
-  }
-
-  .spec-row .spec-hide-sm {
-    display: none;
   }
 
   .search-input {

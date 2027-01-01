@@ -25,7 +25,6 @@
       brandName: 'Nero',
       brandSub: 'نيرو للطباعة',
       navCatalog: 'المنتجات',
-      navSpecs: 'الخامات والمواصفات',
       navWorkflow: 'خطوات التنفيذ',
       navQuote: 'طلبات الشركات',
       heroIndex: 'أوفست وديجيتال • القاهرة',
@@ -47,24 +46,9 @@
       resetFilters: 'عرض جميع المنتجات',
       daysUnit: (d) => `${d} أيام عمل`,
       hoursUnit: (h) => `${h} ساعة`,
-      specsIndex: '02 / الخامات والمعايرة',
-      specsTitle: 'مواصفات الخامات ومعايير الجودة',
-      specsSubtitle:
-        'نختار أوراقاً وخامات معتمدة تمنح مطبوعاتك ثباتاً في اللون وملمساً يعكس قيمة علامتك التجارية.',
-      specColStock: 'الخامة',
-      specColWeight: 'الوزن',
-      specColUse: 'الاستخدام المثالي',
-      specColRigidity: 'الصلابة',
-      calTitle: 'ضبط الألوان والفحص قبل الطباعة',
-      calDesc:
-        'يمرّ كل ملف تصميم بمراجعة فنية دقيقة (Pre-Press Check) للتأكد من الهوامش، دقة الصور، وتحويل الألوان إلى CMYK قبل بدء التشغيل على ماكينات الأوفست أو الديجيتال.',
-      calRes: 'دقة الطباعة',
-      calColor: 'نظام الألوان',
-      calBleed: 'هامش القص القياسي',
-      calFiles: 'الصيغ المدعومة',
-      flowIndex: '03 / خطوات العمل',
+      flowIndex: '02 / خطوات العمل',
       flowTitle: 'من الملف إلى باب مكتبك في 4 خطوات',
-      inqIndex: '04 / طلبات الشركات',
+      inqIndex: '03 / طلبات الشركات',
       inqTitle: 'تحتاج كميات كبيرة أو مقاسات خاصة؟',
       inqSubtitle:
         'فريقنا يتعامل مع عقود الشركات، باقات المعارض، وتصنيع علب التغليف بمقاسات وخطوط تكسير مخصصة بالكامل.',
@@ -144,7 +128,6 @@
       brandName: 'Nero',
       brandSub: 'PRINT HOUSE • CAIRO',
       navCatalog: 'Products',
-      navSpecs: 'Materials',
       navWorkflow: 'Workflow',
       navQuote: 'Corporate',
       heroIndex: 'OFFSET & DIGITAL PRESS • CAIRO',
@@ -166,24 +149,9 @@
       resetFilters: 'Show All Products',
       daysUnit: (d) => `${d} business days`,
       hoursUnit: (h) => `${h} hrs`,
-      specsIndex: '02 / STOCK & CALIBRATION',
-      specsTitle: 'Material Specs & Press Standards',
-      specsSubtitle:
-        'Certified stocks chosen for tactile weight, crisp edge folding, and repeatable ink fidelity.',
-      specColStock: 'Stock',
-      specColWeight: 'Weight',
-      specColUse: 'Best For',
-      specColRigidity: 'Rigidity',
-      calTitle: 'Pre-Press Proofing & Color Fidelity',
-      calDesc:
-        'Every submitted artwork passes a technical pre-press audit covering bleed margins, effective image DPI, and CMYK/Pantone separation before hitting our offset or digital presses.',
-      calRes: 'Print Resolution',
-      calColor: 'Color Space',
-      calBleed: 'Standard Bleed',
-      calFiles: 'Accepted Formats',
-      flowIndex: '03 / WORKFLOW',
+      flowIndex: '02 / WORKFLOW',
       flowTitle: 'From print-ready file to delivery in 4 steps',
-      inqIndex: '04 / CORPORATE ORDERS',
+      inqIndex: '03 / CORPORATE ORDERS',
       inqTitle: 'Need custom die-lines or high-volume runs?',
       inqSubtitle:
         'Our account desk handles corporate retainers, exhibition kits, and custom-sized rigid packaging production.',
@@ -682,7 +650,6 @@
     renderCategories();
     renderProducts();
     applyBrandSectionLang();
-    renderSpecsTable();
     renderWorkflow();
     renderCart();
     renderWhatsAppContacts();
@@ -775,25 +742,6 @@
   }
 
   // ---------- Specs Table & Workflow ----------
-  function renderSpecsTable() {
-    const body = document.getElementById('specsTableBody');
-    body.innerHTML = PAPER_STOCKS.map(
-      (s) => `
-      <div class="spec-row" role="row">
-        <div role="cell">
-          <span class="spec-stock-name">${s.name[state.lang]}</span>
-        </div>
-        <div role="cell" class="mono" style="font-size:0.84rem;color:var(--text-on-light-muted);"><span class="ltr-num">${s.weight}</span></div>
-        <div role="cell" class="spec-hide-sm" style="font-size:0.86rem;color:var(--text-on-light-muted);">${s.use[state.lang]}</div>
-        <div role="cell">
-          <div class="rigidity-bar" title="${s.rigidity}%">
-            <div class="rigidity-fill" style="width:${s.rigidity}%"></div>
-          </div>
-        </div>
-      </div>`
-    ).join('');
-  }
-
   function renderWorkflow() {
     const grid = document.getElementById('workflowGrid');
     grid.innerHTML = WORKFLOW_STEPS.map(
